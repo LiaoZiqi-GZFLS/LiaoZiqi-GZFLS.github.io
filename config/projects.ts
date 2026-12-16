@@ -1,58 +1,101 @@
-export interface Project {
-  name: string;
-  repo: string;
-  summary: string;
-  metric: string;
-  tags: string[];
-}
+import { profile } from './profile';
 
-export const projects: Project[] = [
+const solver = profile.social.github + '/mumax3-opt/blob/main/docs/';
+export const projects = [
   {
-    name: 'LA32R 乱序处理器核',
-    repo: 'https://github.com/LiaoZiqi-GZFLS/nscscc2026-loongarch-cpu',
-    summary:
-      '在 NOP-Core 基座上完成 S3v2 前端时序重构，把 105 MHz 下唯一不收敛的跨阶段组合桥斩断，并用逐拍等价性验证守住功能。',
-    metric: '105.887 MHz · setup WNS +0.035 ns',
-    tags: ['SpinalHDL', 'LA32R', 'FPGA'],
+    id: 'cpu',
+    repo: 'nscscc2026-loongarch-cpu',
+    title: ['LA32R 三发射乱序核', 'LA32R out-of-order CPU'],
+    tags: 'SpinalHDL · FPGA',
+    summary: [
+      '在龙芯杯团队的 NOP-Core 设计上，我重构了 S3v2 前端，切断从提交段到取指地址的组合路径，并逐拍验证等价性。',
+      'I retimed the S3v2 front end of our NOP-Core design, breaking the path from commit to fetch and checking cycle-by-cycle equivalence.',
+    ],
+    result: [
+      '团队主频 105.887 MHz，功能测试通过 58/58。',
+      'Our team reached 105.887 MHz and passed 58/58 functional tests.',
+    ],
+    article:
+      'https://www.sustlzq.cn/blog/ba-kai-yuan-luan-xu-he-tui-dao-105-mhz-yi-ci-kua-jie-duan-zu-he-qiao-de-liu-shui-hua-zhong-gou/',
   },
   {
-    name: 'WRF HPC Optimizer',
-    repo: 'https://github.com/LiaoZiqi-GZFLS/wrf-hpc-optimizer',
-    summary:
-      '把 WRF 从 443 秒压到 37 秒的端到端优化流程：配置体检、依赖构建、MPI/OpenMP 参数扫描、LTO/PGO 与 IO 调优。',
-    metric: '443s → 37s（12×）',
-    tags: ['MPI', 'OpenMP', 'Intel oneAPI'],
+    id: 'mumax',
+    repo: 'mumax3-opt',
+    title: ['mumax3-opt 微磁求解器', 'mumax3-opt GPU solver'],
+    tags: 'PyTorch · Triton',
+    summary: [
+      '把独立热噪声轨迹组成批次，复用磁场算子。在 H100 的 96 条轨迹测试中，推进吞吐达到固定步长 mumax³ 基线的 8.8 倍。',
+      'I batched independent thermal trajectories to share field operators. On 96 trajectories on H100, stepping throughput reached 8.8× the fixed-step mumax³ baseline.',
+    ],
+    result: [
+      '与进一步调优的基线相比，推进吞吐为 7.4 倍。',
+      'Against the further tuned baseline, the same comparison gives 7.4×.',
+    ],
+    docs: solver,
   },
   {
-    name: 'MikuDisappear',
-    repo: 'https://github.com/LiaoZiqi-GZFLS/MikuDisappear',
-    summary:
-      '完全由代码逐帧生成的初音未来 MV：WebGL2 + Canvas2D，render(t) 确定性渲染，18 章、94 行歌词、无脸剪影。',
-    metric: '18 章 · 94 行歌词 · 4:55',
-    tags: ['WebGL2', 'Canvas2D', 'Creative Coding'],
+    id: 'wrf',
+    repo: 'wrf-hpc-optimizer',
+    title: ['WRF 高性能计算优化', 'WRF HPC Optimizer'],
+    tags: 'MPI · OpenMP',
+    summary: [
+      '在 128 核 Xeon 集群上，我逐项调整 MPI 进程和 OpenMP 线程配比、编译参数与文件读写，分别测量它们对天气模拟耗时的影响。',
+      'I varied the MPI rank and OpenMP thread counts, compiler settings and I/O on a 128-core Xeon cluster to measure their effects on weather simulation runtime.',
+    ],
+    result: [
+      '同一竞赛算例从 443 秒缩短至 37 秒，约快 12 倍。',
+      'The competition case went from 443 s to 37 s, a roughly 12× speedup.',
+    ],
+    article:
+      'https://www.sustlzq.cn/blog/cong-443-miao-dao-37-miao-yi-ci-wrf-zai-128-he-ji-qun-shang-de-xing-neng-you-hua/',
   },
   {
-    name: 'Agent-View',
-    repo: 'https://github.com/LiaoZiqi-GZFLS/Agent-View',
-    summary:
-      '把屏幕像素翻译成纯文本 LLM 能读的标记：OCR + UI 元素检测 + UIA + Mixture-of-Grounding，视觉模型只在必要时介入。',
-    metric: '四层 SDK · 7 位 Grounding 专家',
-    tags: ['Python', 'OCR', 'Grounding'],
+    id: 'agent',
+    repo: 'Agent-View',
+    title: ['Agent-View', 'Agent-View'],
+    tags: 'OCR · UI Automation',
+    summary: [
+      '如何让纯文本模型点击正确的按钮？我把桌面控件整理成有编号的文本，再把模型选中的编号还原成屏幕坐标。',
+      'How can a text-only model click the right button? I turn desktop controls into numbered text and map the selected ID back to screen coordinates.',
+    ],
+    result: [
+      '结合 OCR、元素检测与系统控件信息，按需调用视觉模型。',
+      'OCR, detection and accessibility data come first. Vision models handle ambiguous cases.',
+    ],
+    article:
+      'https://www.sustlzq.cn/blog/ba-ping-mu-fan-yi-cheng-llm-neng-du-de-wen-ben-agent-view-de-zhuo-mian-gan-zhi-ceng-she-ji/',
   },
   {
-    name: 'remote-skill',
-    repo: 'https://github.com/LiaoZiqi-GZFLS/remote-skill',
-    summary:
-      '给 Agent 和脚本用的 SSH 远程工作区：常驻守护进程、持久终端会话、文件原语与端口转发，支持 Windows。',
-    metric: '持久会话 · 端口转发 · Windows',
-    tags: ['Go', 'SSH', 'Agent'],
+    id: 'remote',
+    repo: 'remote-skill',
+    title: ['remote-skill', 'remote-skill'],
+    tags: 'Go · SSH',
+    summary: [
+      '网络断开后，远程实验还在跑吗？我让服务端进程持有终端会话。客户端重连后，人与智能体都能回到同一个工作区。',
+      'A server-side process owns the terminal so a dropped connection does not end a job. People and agents can rejoin the same workspace.',
+    ],
+    result: [
+      '支持 Windows、文件传输与端口转发。',
+      'Includes Windows support, file transfers and port forwarding.',
+    ],
+    article:
+      'https://www.sustlzq.cn/blog/ba-ssh-bian-cheng-ke-bian-cheng-gong-zuo-qu-rsk-de-keeper-hui-hua-jia-gou/',
   },
   {
-    name: 'CVE-2026-42945',
-    repo: 'https://github.com/LiaoZiqi-GZFLS/CVE-2026-42945',
-    summary:
-      'Nginx rewrite 模块堆溢出漏洞的根因分析与复现工具包：两次 pass 的长度计算不一致，如何从配置语义走到内存破坏。',
-    metric: 'CVSS 9.2 · 根因复现',
-    tags: ['Security', 'Nginx', 'C'],
+    id: 'film',
+    repo: 'MikuDisappear',
+    title: ['残像 / AFTERIMAGE', 'AFTERIMAGE / 残像'],
+    tags: 'WebGL2 · Canvas2D',
+    summary: [
+      '我把一支音乐短片写成时间的函数。给定任意时刻，render(t) 都能重绘对应画面，也能逐像素比较两版代码。',
+      'I wrote a music film as a function of time. Given a timestamp, render(t) recreates the frame for offline rendering or pixel-by-pixel comparisons.',
+    ],
+    result: [
+      '全片 4 分 55 秒，分为 18 章、54 个镜头。',
+      '4 minutes 55 seconds, 18 chapters and 54 shots.',
+    ],
+    article:
+      'https://www.sustlzq.cn/blog/mei-you-su-cai-ye-mei-you-jian-ji-yong-webgl2-zhu-zhen-sheng-cheng-yi-zhi-chu-yin-wei-lai-mv/',
   },
-];
+] as const;
+export type ProjectId = (typeof projects)[number]['id'];

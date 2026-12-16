@@ -1,22 +1,23 @@
-﻿'use client';
+'use client';
 
-import { useTheme } from '@/hooks/useTheme';
 import { Sun, Moon } from 'lucide-react';
+import type { LocaleProps } from '@/config/profile';
 
-export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-
+export function ThemeToggle({ en }: LocaleProps) {
   return (
     <button
-      onClick={toggleTheme}
-      className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-      aria-label={`切换到${theme === 'light' ? '暗色' : '亮色'}模式`}
+      aria-label={en ? 'Switch theme' : '切换主题'}
+      onClick={() => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', dark ? 'dark' : 'light');
+        } catch {
+          /* Storage may be disabled. */
+        }
+      }}
     >
-      {theme === 'light' ? (
-        <Moon className="w-5 h-5" />
-      ) : (
-        <Sun className="w-5 h-5" />
-      )}
+      <Sun className="hidden dark:block" />
+      <Moon className="dark:hidden" />
     </button>
   );
 }
