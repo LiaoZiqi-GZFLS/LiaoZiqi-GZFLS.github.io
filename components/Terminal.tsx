@@ -138,7 +138,10 @@ export function Terminal({ en }: LocaleProps) {
       >
         <div className="window">
           <div className="readout">
-            <span>● &nbsp; liaoziqi@sustech · {title}</span>
+            <span>
+              ● &nbsp; liaoziqi@sustech
+              <span className="shellTitle"> · {title}</span>
+            </span>
             <button onClick={toggle} aria-label={en ? 'Close' : '关闭'}>
               <X />
             </button>
@@ -184,7 +187,9 @@ export function Terminal({ en }: LocaleProps) {
                 e.currentTarget.value = history.current[pos.current] || '';
               }}
             />
-            <button type="submit">↵</button>
+            <button type="submit" aria-label={en ? 'Run command' : '执行命令'}>
+              ↵
+            </button>
           </form>
         </div>
       </dialog>

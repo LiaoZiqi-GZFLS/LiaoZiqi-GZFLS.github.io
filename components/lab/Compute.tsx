@@ -41,7 +41,7 @@ function schedule(ooo: boolean, latency: number) {
 export function Pipeline({ en }: LocaleProps) {
   const [ooo, setOoo] = useState(true),
     [lat, setLat] = useState(4),
-    [step, setStep] = useState(4),
+    [step, setStep] = useState(3),
     [playing, play] = useState(false);
   const { start, end, retire, cycles } = schedule(ooo, lat);
   const tick = Math.min(step, cycles);
@@ -57,17 +57,26 @@ export function Pipeline({ en }: LocaleProps) {
   const names = en
     ? ['Wait', 'Execute', 'Ready', 'Commit']
     : ['等待', '执行', '就绪', '提交'];
-  const states = ops.map((_, i) =>
-    tick < i + 1 || tick > retire[i]
-      ? -1
-      : tick === retire[i]
-        ? 3
-        : tick >= end[i]
-          ? 2
-          : tick >= start[i]
-            ? 1
-            : 0,
-  );
+  function stateAt(i: number, c: number) {
+    if (c < i + 1 || c > retire[i]) return -1;
+    if (c === retire[i]) return 3;
+    if (c >= end[i]) return 2;
+    return c >= start[i] ? 1 : 0;
+  }
+  const issuing = start.indexOf(tick),
+    committing = retire.indexOf(tick);
+  const issue =
+    issuing < 0
+      ? en
+        ? 'No issue'
+        : '本周期无发射'
+      : (en ? 'Issue ' : '发射 ') + ops[issuing][0];
+  const commit =
+    committing < 0
+      ? en
+        ? 'No commit'
+        : '暂无提交'
+      : (en ? 'Commit ' : '提交 ') + ops[committing][0];
   const select = (n: number) => {
     play(false);
     setStep(n);
@@ -120,19 +129,10 @@ export function Pipeline({ en }: LocaleProps) {
         {ops.map(([op], i) => (
           <div className="traceRow" key={op}>
             <code>{op}</code>
-            <div className="cells">
+            <div className="cells" aria-hidden="true">
               {Array.from({ length: cycles }, (_, j) => {
                 const c = j + 1;
-                const n =
-                  c < i + 1 || c > retire[i]
-                    ? -1
-                    : c === retire[i]
-                      ? 3
-                      : c >= end[i]
-                        ? 2
-                        : c >= start[i]
-                          ? 1
-                          : 0;
+                const n = stateAt(i, c);
                 return (
                   <span
                     key={c}
@@ -147,9 +147,18 @@ export function Pipeline({ en }: LocaleProps) {
                 );
               })}
             </div>
-            <small>{names[states[i]] || '—'}</small>
+            <small>{names[stateAt(i, tick)] || '—'}</small>
           </div>
         ))}
+        <input
+          className="scrub"
+          type="range"
+          min={1}
+          max={cycles}
+          value={tick}
+          aria-label={en ? 'Cycle' : '当前周期'}
+          onChange={(e) => select(+e.target.value)}
+        />
         <div className="legend">
           {names.map((n, i) => (
             <span key={n}>
@@ -197,10 +206,13 @@ export function Pipeline({ en }: LocaleProps) {
           {en ? 'cycles' : '周期'}
         </span>
       </div>
+      <p className="cycleNote" aria-live={playing ? 'off' : 'polite'}>
+        {issue} · {commit}
+      </p>
       <p className="caption">
         {en
-          ? 'A teaching model with one dispatch, issue and commit slot per cycle and pipelined execution. MUL can run while ADD waits for the load. Results retire in order. This is a synthetic trace, independent of LA32R measurements.'
-          : '教学模型每周期各有一个派发、发射和提交名额，执行单元可流水工作。ADD 等待访存时，独立的 MUL 能先执行，最终仍按程序顺序提交。图中周期仅用于演示，与 LA32R 实测无关。'}
+          ? 'Set LOAD to 4 cycles and compare cycle 3. In order, ADD waits for r1 and holds up MUL. Out of order, MUL issues early. This teaching model dispatches, issues and retires at most one instruction each per cycle. Results retire in order.'
+          : '把 LOAD 设为 4 个周期，比较第 3 周期。顺序发射时，ADD 等待 r1，后面的 MUL 也得等。乱序发射时，MUL 可以先执行。教学模型每周期最多各派发、发射和提交一条指令，按序提交。'}
       </p>
     </>
   );

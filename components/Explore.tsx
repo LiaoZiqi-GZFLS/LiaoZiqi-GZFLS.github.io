@@ -76,7 +76,7 @@ export function History({ en }: LocaleProps) {
       <p className="caption">
         {en
           ? 'Status checked on 17 Dec 2026. Each link opens the live discussion.'
-          : '状态核对于 2026 年 12 月 17 日，点击卡片查看最新讨论。'}
+          : '以上状态截至 2026 年 12 月 17 日。点击卡片查看最新讨论。'}
       </p>
       <div className="timeline">
         <h2>{en ? 'Milestones' : '项目时间线'}</h2>

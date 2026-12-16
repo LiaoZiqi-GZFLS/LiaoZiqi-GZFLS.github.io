@@ -777,3 +777,58 @@
     padding: 7px;
   }
 }
+.shell .readout {
+  flex-wrap: nowrap;
+}
+.shell .readout button {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  min-width: 36px;
+}
+.scrub {
+  width: 100%;
+  accent-color: var(--mint);
+  cursor: ew-resize;
+  margin-top: 6px;
+}
+.cycleNote {
+  margin-top: 18px;
+  color: var(--accent);
+  font:
+    550 14px/1.7 var(--font-geist-mono),
+    monospace;
+}
+.trace {
+  padding-block: 22px;
+}
+.trace .legend {
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .shellTitle {
+    display: none;
+  }
+  .window {
+    max-height: 80dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .trace {
+    padding-block: 14px;
+  }
+  .traceRow small {
+    position: absolute;
+    display: block;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .readout {
+    margin-bottom: 10px;
+  }
+  .cycleNote {
+    font-size: 12px;
+  }
+}
