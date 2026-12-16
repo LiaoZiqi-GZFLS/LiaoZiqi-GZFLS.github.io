@@ -7,6 +7,36 @@ import { profile, LocaleProps } from '@/config/profile';
 
 export function Navigation({ en }: LocaleProps) {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const [raised, setRaised] = useState(false);
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>('main > section, footer'),
+    );
+    const update = () => {
+      const bottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      const current = sections.find(
+        (s) => s.getBoundingClientRect().bottom > 110,
+      );
+      setRaised(window.scrollY > 20);
+      setActive(
+        bottom
+          ? 'contact'
+          : current && current.getBoundingClientRect().top <= 110
+            ? current.id
+            : '',
+      );
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
   useEffect(() => {
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') setOpen(false);
@@ -15,7 +45,7 @@ export function Navigation({ en }: LocaleProps) {
     return () => window.removeEventListener('keydown', escape);
   }, []);
   return (
-    <nav aria-label={en ? 'Main' : '主导航'}>
+    <nav className={raised ? 'raised' : ''} aria-label={en ? 'Main' : '主导航'}>
       <div className="wrap bar">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
           {profile.name}
@@ -28,7 +58,12 @@ export function Navigation({ en }: LocaleProps) {
             ['stack', '方向', 'Focus'],
             ['contact', '联系', 'Contact'],
           ].map(([id, zh, eng]) => (
-            <a key={id} href={'#' + id} onClick={() => setOpen(false)}>
+            <a
+              key={id}
+              aria-current={active === id ? 'location' : undefined}
+              href={'#' + id}
+              onClick={() => setOpen(false)}
+            >
               {en ? eng : zh}
             </a>
           ))}

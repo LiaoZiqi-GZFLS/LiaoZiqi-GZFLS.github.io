@@ -565,3 +565,47 @@ footer .links {
     transition: none !important;
   }
 }
+
+#menu a[aria-current] {
+  color: var(--accent);
+}
+nav.raised {
+  box-shadow: 0 6px 20px #102b5912;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  nav,
+  article,
+  .diagram,
+  .hero,
+  .post {
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      box-shadow 0.25s,
+      transform 0.25s,
+      border-color 0.25s;
+  }
+  .post svg,
+  .links svg {
+    transition: transform 0.2s;
+  }
+}
+@media (hover: hover) {
+  article:hover {
+    box-shadow: 0 12px 28px #10367a14;
+    border-color: var(--accent);
+  }
+  .post:hover {
+    background-color: var(--shade);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  article:hover {
+    transform: translateY(-3px);
+  }
+  .post:hover svg,
+  .links a:hover svg:last-child {
+    transform: translate(2px, -2px);
+  }
+}
