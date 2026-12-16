@@ -2,10 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Terminal } from './Terminal';
 import { ThemeToggle } from './ThemeToggle';
 import { profile, LocaleProps } from '@/config/profile';
 
-export function Navigation({ en }: LocaleProps) {
+export function Navigation({
+  en,
+  path = '/',
+}: LocaleProps & { path?: string }) {
+  const home = en ? '/en/' : '/';
+  const prefix = path === '/' ? '' : home;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const [raised, setRaised] = useState(false);
@@ -47,21 +53,32 @@ export function Navigation({ en }: LocaleProps) {
   return (
     <nav className={raised ? 'raised' : ''} aria-label={en ? 'Main' : '主导航'}>
       <div className="wrap bar">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+        <a
+          href={path === '/' ? '#top' : home}
+          className="brand"
+          onClick={() => setOpen(false)}
+        >
           {profile.name}
           <i />
         </a>
         <div id="menu" className={open ? 'expanded' : ''}>
           {[
             ['work', '项目', 'Work'],
+            ['lab', '实验室', 'Lab'],
+            ['timeline', '足迹', 'Milestones'],
             ['writing', '写作', 'Writing'],
+
             ['stack', '方向', 'Focus'],
             ['contact', '联系', 'Contact'],
           ].map(([id, zh, eng]) => (
             <a
               key={id}
-              aria-current={active === id ? 'location' : undefined}
-              href={'#' + id}
+              aria-current={
+                (id === 'lab' ? path === '/lab/' : active === id)
+                  ? 'location'
+                  : undefined
+              }
+              href={id === 'lab' ? home + 'lab/' : prefix + '#' + id}
               onClick={() => setOpen(false)}
             >
               {en ? eng : zh}
@@ -71,13 +88,14 @@ export function Navigation({ en }: LocaleProps) {
         <div className="controls">
           <a
             lang={en ? 'zh-CN' : 'en'}
-            href={en ? '/' : '/en/'}
+            href={en ? path : '/en' + path}
             onClick={(e) => {
               e.currentTarget.hash = location.hash;
             }}
           >
             {en ? '中文' : 'EN'}
           </a>
+          <Terminal en={en} />
           <ThemeToggle en={en} />
           <button
             className="mobile"

@@ -1,6 +1,7 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { profile, LocaleProps } from '@/config/profile';
 import { projects } from '@/config/projects';
+import { paths } from '@/config/cases';
 import { Diagram } from './Diagram';
 
 export function Projects({ en }: LocaleProps) {
@@ -16,6 +17,8 @@ export function Projects({ en }: LocaleProps) {
       <div className="works">
         {projects.map((project) => {
           const url = profile.social.github + '/' + project.repo;
+          const detail =
+            (en ? '/en' : '') + '/projects/' + paths[project.id] + '/';
           const suffix = en ? '.md' : '.zh-CN.md';
           return (
             <article key={project.id} id={project.id}>
@@ -23,11 +26,12 @@ export function Projects({ en }: LocaleProps) {
               <div className="copy">
                 <p className="tags">{project.tags}</p>
                 <h3>
-                  <a href={url}>{project.title[i]}</a>
+                  <a href={detail}>{project.title[i]}</a>
                 </h3>
                 <p>{project.summary[i]}</p>
                 <p>{project.result[i]}</p>
                 <div className="links">
+                  <a href={detail}>{en ? 'Case study' : '项目详解'} →</a>
                   <a href={url}>
                     <Github /> {en ? 'Code' : '代码'}
                   </a>

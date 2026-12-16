@@ -26,6 +26,13 @@ Run npm run build and serve out/ with a static server. Check both languages, the
 
 `npm run build` runs the blog sync first, then `next build`. The sync script never fails the build: if the API is down, it keeps the existing snapshot.
 
+## Project pages and lab
+
+- `config/cases.ts` defines stable case slugs, technical notes and dated milestones. Repository creation dates are distinct from experiment dates.
+- `/lab/` and `/en/lab/` support shareable fragments `#cpu`, `#mumax`, `#wrf`, `#agent` and `#film`. The synthetic scheduler and analytic domain wall illustrate concepts. Benchmark comparisons use published measurements.
+- Press the backtick key or the terminal button. Try `help`, `neofetch`, `ls projects`, `open cpu`, `lab` and `theme`. Commands are local and allowlisted. They cannot execute system commands.
+- Run `node scripts/check-export.mjs` after building to validate locale metadata and internal links. Manually check the interactive lab with WebGL enabled and disabled, reduced motion and a narrow viewport.
+
 ## Deploy
 
 Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the static export and publishes it with GitHub Pages.

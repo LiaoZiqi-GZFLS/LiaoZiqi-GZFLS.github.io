@@ -8,23 +8,34 @@ import { Projects } from './Projects';
 import { Blog } from './Blog';
 import { Stack } from './Stack';
 import { Contact } from './Contact';
+import { Invitation, History } from './Explore';
 import '@/app/globals.css';
+import '@/app/studio.css';
 
-export function siteMetadata(en: boolean): Metadata {
-  const title = en
-    ? 'Liao Ziqi · Systems, HPC & AI Agents'
-    : 'Liao Ziqi · 计算机系统、高性能计算与智能体';
-  const description = en
-    ? 'Processor timing, GPU micromagnetics, WRF optimization and desktop agents at SUSTech.'
-    : '南方科技大学 Liao Ziqi 的项目与笔记，涵盖乱序处理器、GPU 微磁仿真、WRF 优化与桌面智能体。';
-  const url = en ? '/en/' : '/';
+export function siteMetadata(
+  en: boolean,
+  path = '/',
+  heading?: string,
+  summary?: string,
+): Metadata {
+  const title =
+    heading ||
+    (en
+      ? 'Liao Ziqi · Systems, HPC & AI Agents'
+      : 'Liao Ziqi · 计算机系统、高性能计算与智能体');
+  const description =
+    summary ||
+    (en
+      ? 'Processor timing, GPU micromagnetics, WRF optimization and desktop agents at SUSTech.'
+      : '南方科技大学 Liao Ziqi 的项目与笔记，涵盖乱序处理器、GPU 微磁仿真、WRF 优化与桌面智能体。');
+  const url = en ? '/en' + path : path;
   return {
     metadataBase: new URL('https://liaoziqi-gzfls.github.io'),
     title,
     description,
     alternates: {
       canonical: url,
-      languages: { 'zh-CN': '/', en: '/en/', 'x-default': '/' },
+      languages: { 'zh-CN': path, en: '/en' + path, 'x-default': path },
     },
     icons: { icon: profile.avatar },
     openGraph: {
@@ -66,7 +77,9 @@ export function Site({ en }: LocaleProps) {
       <Navigation en={en} />
       <main>
         <Hero en={en} />
+        <Invitation en={en} />
         <Projects en={en} />
+        <History en={en} />
         <Blog en={en} />
         <Stack en={en} />
       </main>

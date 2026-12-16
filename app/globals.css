@@ -112,7 +112,7 @@ nav {
   gap: 36px;
   color: var(--sub);
 }
-.controls > * {
+.controls > :where(button, a) {
   display: grid;
   place-items: center;
   min-width: 42px;
@@ -120,7 +120,7 @@ nav {
   border-radius: 10px;
   font-weight: 600;
 }
-.controls > *:hover {
+.controls > :where(button, a):hover {
   background: var(--shade);
 }
 .controls svg {
